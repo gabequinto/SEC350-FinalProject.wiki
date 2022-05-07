@@ -8,6 +8,7 @@ Welcome to the SEC350-FinalProject wiki!
 
 # Network Diagram
 
+
 # SIEM Set-up
 
 # Forwarding Logs on Linux
