@@ -11,7 +11,7 @@ Welcome to the SEC350-FinalProject wiki!
 
 
 # SIEM Set-up
-Our SIEM of choice was Loggly which is a cloud-based solution so no configuration was necessary. We selected to just sign up for a free trial as we did not want to pay for this service. To do this go the Loggly home page [here](https://www.loggly.com/) and select 'Start Free Trial'. After this you will be met with the screen below. 
+Our SIEM of choice was Loggly which is a cloud-based solution so no configuration was necessary. We selected to just sign up for a free trial as we did not want to pay for this service. To do this go to the Loggly home page [here](https://www.loggly.com/) and select 'Start Free Trial'. After this, you will be met with the screen below. 
 
 ![image](https://user-images.githubusercontent.com/78443183/167272109-9322a853-9cf5-44cc-9e0e-c189b912a4a6.png)
 
@@ -34,8 +34,11 @@ In the line above you are creating a template that can be sent over to loggly. T
 action(type="omfwd" protocol="tcp" target="logs-01.loggly.com" port="514" template="LogglyFormat")`  
 This line uses the TCP protocol to send logs to logs-01.loggly.com which is an important part because this connection will allow you to see the logs on your specific customer dashboard.  
 
-Port 514 is being used here because we are not using TLS in our example. If you would like to use TLS then you can use the port 6514
-# NXLog on Windows
-The first step is to install Nxlog. If you have it installed skip this step, if not, use the link [here](https://nxlog.co/products/nxlog-community-edition/download) and choose the latest windows package. Next navigate to the nxlog.conf file located at `C:\Program Files\nxlog\conf\nxlog.conf` and replace the contents of that file with the content found [here](https://github.com/gabequinto/SEC350-FinalProject/blob/main/nxlog.conf). Next, restart Nxlog using the services tool. To view the logs, enter 'tag:windows' into the loggly log search. 
+Port 514 is being used here because we are not using TLS in our example. If you would like to use TLS then you can use port 6514.  
 
-## Explanation on How the logs are transported
+These two lines will be used on all of your Linux systems. With this, they will take all of the logs in the /var/log/ directory and forward them to the Logging server. 
+# NXLog on Windows
+The first step is to install Nxlog. If you have it installed skip this step, if not, use the link [here](https://nxlog.co/products/nxlog-community-edition/download) and choose the latest windows package. Next, navigate to the nxlog.conf file located at `C:\Program Files\nxlog\conf\nxlog.conf` and replace the contents of that file with the content found [here](https://github.com/gabequinto/SEC350-FinalProject/blob/main/nxlog.conf). Next, restart Nxlog using the services tool. To view the logs, enter 'tag:windows' into the loggly log search. 
+
+## Explanation of How the logs are transported
+The logs are being transported using TCP on port 514
