@@ -15,7 +15,7 @@ Our SIEM of choice was Loggly which is a cloud-based solution so no configuratio
 
 ![image](https://user-images.githubusercontent.com/78443183/167272109-9322a853-9cf5-44cc-9e0e-c189b912a4a6.png)
 
-Fill out this information and you are all set. 
+Fill out this information and you are all set. One thing that will be very important with Loggly is the customer token. To find this, after you are logged in, go the the taskbar on the left side of the screen to 'Logs > Source Setup'. Once there, there is a taskbar on the top of the screen that has an option for 'Customer Tokens'. Select that and click 'Add New' to create a new customer token. 
 # Forwarding Logs on Linux
 
 # NXLog on Windows
