@@ -20,7 +20,8 @@ Fill out this information and you are all set. The subdomain name you set will b
 
 One thing that will be very important with Loggly is the customer token. To find this, after you are logged in, go the taskbar on the left side of the screen to 'Logs > Source Setup'. Once there, there is a taskbar on the top of the screen that has an option for 'Customer Tokens'. Select that and click  
  'Add New' to create a new customer token. 
-![image](https://user-images.githubusercontent.com/78443183/167275174-fff0b66e-1633-4692-94bc-18650a6e2da9.png)
+
+![image](https://user-images.githubusercontent.com/78443183/167275191-711059c2-1b20-4062-9906-64023ff36659.png)
 
 
 # Forwarding Logs on Linux
