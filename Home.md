@@ -57,7 +57,7 @@ A few notes about the firewall config. You will have to whitelist the logs01-log
 
 #### Firewall Config
 ------
-For our firewall we chose to use Vyos. Please see here for the configuration and rules need to allow the VPN to function. After adding the VPN rules it is time to configure the interface. To do this run the following commands (Note the traveler keys are generated in the Traveler-tg Config section below):
+For our firewall we chose to use Vyos. Please see [here](https://github.com/gabequinto/SEC350-FinalProject/wiki/Firewall-Config) for the configuration and rules need to allow the VPN to function. After adding the VPN rules it is time to configure the interface. To do this run the following commands (Note the traveler keys are generated in the Traveler-tg Config section below):
 
      set interfaces wireguard wg0 address '10.0.99.1/24'
      set interfaces wireguard wg0 peer traveler-yourname allowed-ips '10.0.99.100/32'
