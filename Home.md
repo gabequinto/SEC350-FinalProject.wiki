@@ -42,3 +42,6 @@ The first step is to install Nxlog. If you have it installed skip this step, if 
 
 ## Explanation of How the logs are transported
 The logs are being transported using TCP on port 514
+
+# Firewall Config
+[[ Firewall Config ]]
