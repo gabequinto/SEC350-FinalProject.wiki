@@ -127,6 +127,7 @@ set firewall group address-group loggly-v4 address '52.4.248.180'
 > set firewall name DMZ-to-WAN rule 10 destination group address-group 'loggly-v4'  
 > set firewall name DMZ-to-WAN rule 10 destination port '514'  
 > set firewall name DMZ-to-WAN rule 10 protocol 'tcp'  
+> set firewall name DMZ-to-WAN rule 10 source address '172.16.50.5'  
 ## LAN-to-MGMT
 > set firewall name LAN-TO-MGMT rule 40 action 'accept'  
 > set firewall name LAN-TO-MGMT rule 40 destination address '172.16.200.11'  
