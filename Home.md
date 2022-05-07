@@ -7,7 +7,8 @@ Welcome to the SEC350-FinalProject wiki!
 | Documentation | Setting up SIEM      |
 
 # Network Diagram
-![image](https://user-images.githubusercontent.com/70591825/167272352-365a4034-dfd9-45ee-bf2f-def39c603a7b.png)
+![image](https://user-images.githubusercontent.com/70591825/167272381-e4af6e71-d9c8-4c44-bbbb-616ec6c2584e.png)
+
 
 # SIEM Set-up
 Our SIEM of choice was Loggly which is a cloud-based solution so no configuration was necessary. We selected to just sign up for a free trial as we did not want to pay for this service. To do this go the Loggly home page [here](https://www.loggly.com/) and select 'Start Free Trial'. After this you will be met with the screen below. 
