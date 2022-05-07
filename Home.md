@@ -21,14 +21,15 @@ One thing that will be very important with Loggly is the customer token. To find
  'Add New' to create a new customer token. 
 # Forwarding Logs on Linux
 To forward the logs on the Linux systems we used Rsyslog.
+https://documentation.solarwinds.com/en/success_center/loggly/content/admin/rsyslog-manual-configuration.htm
 ### Installing Rsyslog
 _Ubuntu_ `sudo apt install rsyslog`  
 _Centos_ `yum install rsyslog`
 ### Creating loggly.conf
 *You will need to to got the /etc/rsyslog.d/ directory and make a file called loggly.conf*  
 `template(name="LogglyFormat" type="string"
- string="<%pri%>%protocol-version% %timestamp:::date-rfc3339% %HOSTNAME% %app-name% %procid% %msgid% [_TOKEN_@41058 tag=\"Rsyslog\"] %msg%\n")`  
-In the line above you are creating a template that can be sent over to loggly. This tempete also includes a space for the customer token. This token is used to communicate with your specific loggly server!
+ string="<%pri%>%protocol-version% %timestamp:::date-rfc3339% %HOSTNAME% %app-name% %procid% %msgid% [_TOKEN_@41058 tag=\"TAG\"] %msg%\n")`  
+In the line above you are creating a template that can be sent over to loggly. This tempete also includes a space for the customer token. This token is used to communicate with your specific loggly server! There is also a tag so that you can specifically look up this machine or tag on the dashboard!
 
 `Send messages to Loggly over TCP using the template.
 action(type="omfwd" protocol="tcp" target="logs-01.loggly.com" port="514" template="LogglyFormat")`  
@@ -49,6 +50,7 @@ The first step is to install Nxlog. If you have it installed skip this step, if 
 The logs are being transported using TCP on port 514
 
 # Firewall Config
+A few notes about the firewall config. You will have to whitelist the logs01-loggly.conf [IPs](https://support.solarwinds.com/SuccessCenter/s/article/List-of-Static-IP-addresses-for-hostname-logs01-loggly-com?language=en_US)  
 [[ Firewall Config ]]
 
 # VPN 
