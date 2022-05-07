@@ -17,6 +17,20 @@ Our SIEM of choice was Loggly which is a cloud-based solution so no configuratio
 
 Fill out this information and you are all set. One thing that will be very important with Loggly is the customer token. To find this, after you are logged in, go the the taskbar on the left side of the screen to 'Logs > Source Setup'. Once there, there is a taskbar on the top of the screen that has an option for 'Customer Tokens'. Select that and click 'Add New' to create a new customer token. 
 # Forwarding Logs on Linux
+The subdomain name you set will be how you connect to the loggly dashboard through the browser.
+# Forwarding Logs on Linux
+To forward the logs on the Linux systems we used Rsyslog.
+### Installing Rsyslog
+_Ubuntu_ `sudo apt install rsyslog`  
+_Centos_ `yum install rsyslog`
+### Creating loggly.conf
+*You will need to to got the /etc/rsyslog.d/ directory and make a file called loggly.conf*  
+`template(name="LogglyFormat" type="string"
+ string="<%pri%>%protocol-version% %timestamp:::date-rfc3339% %HOSTNAME% %app-name% %procid% %msgid% [_TOKEN_@41058 tag=\"Rsyslog\"] %msg%\n")`  
+In the line above you are creating a template that can be sent over to loggly. This tempete also includes a space for the customer token. This token is used to communicate with your specific loggly server!
+
+`Send messages to Loggly over TCP using the template.
+action(type="omfwd" protocol="tcp" target="logs-01.loggly.com" port="514" template="LogglyFormat")`  
 
 # NXLog on Windows
 The first step is to install Nxlog. If you have it installed skip this step, if not, use the link [here](https://nxlog.co/products/nxlog-community-edition/download) and choose the latest windows package. Next navigate to the nxlog.conf file located at `C:\Program Files\nxlog\conf\nxlog.conf` and replace the contents of that file with the content found [here](https://github.com/gabequinto/SEC350-FinalProject/blob/main/nxlog.conf). Next, restart Nxlog using the services tool. To view the logs, enter 'tag:windows' into the loggly log search. 
