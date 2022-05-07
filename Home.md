@@ -15,9 +15,10 @@ Our SIEM of choice was Loggly which is a cloud-based solution so no configuratio
 
 ![image](https://user-images.githubusercontent.com/78443183/167272109-9322a853-9cf5-44cc-9e0e-c189b912a4a6.png)
 
-Fill out this information and you are all set. One thing that will be very important with Loggly is the customer token. To find this, after you are logged in, go the the taskbar on the left side of the screen to 'Logs > Source Setup'. Once there, there is a taskbar on the top of the screen that has an option for 'Customer Tokens'. Select that and click 'Add New' to create a new customer token. 
-# Forwarding Logs on Linux
-The subdomain name you set will be how you connect to the loggly dashboard through the browser.
+Fill out this information and you are all set. The subdomain name you set will be how you connect to the loggly dashboard through the browser.  
+
+One thing that will be very important with Loggly is the customer token. To find this, after you are logged in, go the taskbar on the left side of the screen to 'Logs > Source Setup'. Once there, there is a taskbar on the top of the screen that has an option for 'Customer Tokens'. Select that and click  
+ 'Add New' to create a new customer token. 
 # Forwarding Logs on Linux
 To forward the logs on the Linux systems we used Rsyslog.
 ### Installing Rsyslog
@@ -31,7 +32,9 @@ In the line above you are creating a template that can be sent over to loggly. T
 
 `Send messages to Loggly over TCP using the template.
 action(type="omfwd" protocol="tcp" target="logs-01.loggly.com" port="514" template="LogglyFormat")`  
+This line uses the TCP protocol to send logs to logs-01.loggly.com which is an important part because this connection will allow you to see the logs on your specific customer dashboard.  
 
+Port 514 is being used here because we are not using TLS in our example. If you would like to use TLS then you can use the port 6514
 # NXLog on Windows
 The first step is to install Nxlog. If you have it installed skip this step, if not, use the link [here](https://nxlog.co/products/nxlog-community-edition/download) and choose the latest windows package. Next navigate to the nxlog.conf file located at `C:\Program Files\nxlog\conf\nxlog.conf` and replace the contents of that file with the content found [here](https://github.com/gabequinto/SEC350-FinalProject/blob/main/nxlog.conf). Next, restart Nxlog using the services tool. To view the logs, enter 'tag:windows' into the loggly log search. 
 
