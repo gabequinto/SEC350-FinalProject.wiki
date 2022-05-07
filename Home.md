@@ -37,6 +37,11 @@ This line uses the TCP protocol to send logs to logs-01.loggly.com which is an i
 Port 514 is being used here because we are not using TLS in our example. If you would like to use TLS then you can use port 6514.  
 
 These two lines will be used on all of your Linux systems. With this, they will take all of the logs in the /var/log/ directory and forward them to the Logging server. 
+
+## Testing loggly
+`curl -O https://www.loggly.com/install/configure-linux.sh`  
+`sudo bash configure-linux.sh -a group13 -t TOKEN -u USERNAME --insecure`  
+This will run a script that will check your config file. It checks to see if your conf file is named 22-loggly.conf so if it is not, it will make one for you!  
 # NXLog on Windows
 The first step is to install Nxlog. If you have it installed skip this step, if not, use the link [here](https://nxlog.co/products/nxlog-community-edition/download) and choose the latest windows package. Next, navigate to the nxlog.conf file located at `C:\Program Files\nxlog\conf\nxlog.conf` and replace the contents of that file with the content found [here](https://github.com/gabequinto/SEC350-FinalProject/blob/main/nxlog.conf). Next, restart Nxlog using the services tool. To view the logs, enter 'tag:windows' into the loggly log search. 
 
