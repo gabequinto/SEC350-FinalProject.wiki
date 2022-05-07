@@ -105,123 +105,124 @@ set firewall group address-group loggly-v4 address '52.24.1.210'
 set firewall group address-group loggly-v4 address '52.10.127.183'   
 set firewall group address-group loggly-v4 address '52.73.201.115'  
 set firewall group address-group loggly-v4 address '52.4.248.180'  
+
 ## DMZ-to-LAN
-set firewall name DMZ-to-LAN default-action 'drop'  
-set firewall name DMZ-to-LAN enable-default-log  
-set firewall name DMZ-to-LAN rule 1 action 'accept'  
-set firewall name DMZ-to-LAN rule 1 state established 'enable'  
-set firewall name DMZ-to-LAN rule 10 action 'accept'  
-set firewall name DMZ-to-LAN rule 10 destination port '514'  
-set firewall name DMZ-to-LAN rule 10 protocol 'udp'  
-set firewall name DMZ-to-MGMT default-action 'drop'  
-set firewall name DMZ-to-MGMT enable-default-log  
-set firewall name DMZ-to-MGMT rule 1 action 'accept'  
-set firewall name DMZ-to-MGMT rule 1 state established 'enable'  
+> set firewall name DMZ-to-LAN default-action 'drop'  
+> set firewall name DMZ-to-LAN enable-default-log  
+> set firewall name DMZ-to-LAN rule 1 action 'accept'  
+> set firewall name DMZ-to-LAN rule 1 state established 'enable'  
+> set firewall name DMZ-to-LAN rule 10 action 'accept'  
+> set firewall name DMZ-to-LAN rule 10 destination port '514'  
+> set firewall name DMZ-to-LAN rule 10 protocol 'udp'  
+> set firewall name DMZ-to-MGMT default-action 'drop'  
+> set firewall name DMZ-to-MGMT enable-default-log  
+> set firewall name DMZ-to-MGMT rule 1 action 'accept'  
+> set firewall name DMZ-to-MGMT rule 1 state established 'enable'  
 ## DMZ-to-WAN
-set firewall name DMZ-to-WAN default-action 'drop'  
-set firewall name DMZ-to-WAN enable-default-log  
-set firewall name DMZ-to-WAN rule 1 action 'accept'  
-set firewall name DMZ-to-WAN rule 1 state established 'enable'  
-set firewall name DMZ-to-WAN rule 10 action 'accept'  
-set firewall name DMZ-to-WAN rule 10 destination group address-group 'loggly-v4'  
-set firewall name DMZ-to-WAN rule 10 destination port '514'  
-set firewall name DMZ-to-WAN rule 10 protocol 'tcp'  
+> set firewall name DMZ-to-WAN default-action 'drop'  
+> set firewall name DMZ-to-WAN enable-default-log  
+> set firewall name DMZ-to-WAN rule 1 action 'accept'  
+> set firewall name DMZ-to-WAN rule 1 state established 'enable'  
+> set firewall name DMZ-to-WAN rule 10 action 'accept'  
+> set firewall name DMZ-to-WAN rule 10 destination group address-group 'loggly-v4'  
+> set firewall name DMZ-to-WAN rule 10 destination port '514'  
+> set firewall name DMZ-to-WAN rule 10 protocol 'tcp'  
 ## LAN-to-MGMT
-set firewall name LAN-TO-MGMT rule 40 action 'accept'  
-set firewall name LAN-TO-MGMT rule 40 destination address '172.16.200.11'  
-set firewall name LAN-TO-MGMT rule 40 destination port '3389'  
-set firewall name LAN-TO-MGMT rule 40 protocol 'tcp'  
-set firewall name LAN-TO-MGMT rule 40 source address '10.0.99.100'  
+> set firewall name LAN-TO-MGMT rule 40 action 'accept'  
+> set firewall name LAN-TO-MGMT rule 40 destination address '172.16.200.11'  
+> set firewall name LAN-TO-MGMT rule 40 destination port '3389'  
+> set firewall name LAN-TO-MGMT rule 40 protocol 'tcp'  
+> set firewall name LAN-TO-MGMT rule 40 source address '10.0.99.100'  
 ## LAN-to-DMZ
-set firewall name LAN-to-DMZ default-action 'drop'  
-set firewall name LAN-to-DMZ enable-default-log  
-set firewall name LAN-to-DMZ rule 10 action 'accept'  
-set firewall name LAN-to-DMZ rule 10 destination address '172.16.50.0/29'  
-set firewall name LAN-to-DMZ rule 10 destination port '22'  
-set firewall name LAN-to-DMZ rule 10 protocol 'tcp'    
-set firewall name LAN-to-DMZ rule 10 source address '172.16.200.11'  
-set firewall name LAN-to-DMZ rule 20 action 'accept'  
-set firewall name LAN-to-DMZ rule 20 destination address '172.16.50.5'  
-set firewall name LAN-to-DMZ rule 20 destination port '80'  
-set firewall name LAN-to-DMZ rule 20 protocol 'tcp'  
+> set firewall name LAN-to-DMZ default-action 'drop'  
+> set firewall name LAN-to-DMZ enable-default-log  
+> set firewall name LAN-to-DMZ rule 10 action 'accept'  
+> set firewall name LAN-to-DMZ rule 10 destination address '172.16.50.0/29'  
+> set firewall name LAN-to-DMZ rule 10 destination port '22'  
+> set firewall name LAN-to-DMZ rule 10 protocol 'tcp'    
+> set firewall name LAN-to-DMZ rule 10 source address '172.16.200.11'  
+> set firewall name LAN-to-DMZ rule 20 action 'accept'  
+> set firewall name LAN-to-DMZ rule 20 destination address '172.16.50.5'  
+> set firewall name LAN-to-DMZ rule 20 destination port '80'  
+> set firewall name LAN-to-DMZ rule 20 protocol 'tcp'  
 ## LAN-to-MGMT
-set firewall name LAN-to-MGMT default-action 'drop'  
-set firewall name LAN-to-MGMT enable-default-log  
-set firewall name LAN-to-MGMT rule 1 action 'accept'  
-set firewall name LAN-to-MGMT rule 1 state established 'enable'  
-set firewall name LAN-to-MGMT rule 10 action 'accept'  
-set firewall name LAN-to-MGMT rule 10 destination port '514'  
-set firewall name LAN-to-MGMT rule 10 protocol 'udp'  
+> set firewall name LAN-to-MGMT default-action 'drop'  
+> set firewall name LAN-to-MGMT enable-default-log  
+> set firewall name LAN-to-MGMT rule 1 action 'accept'  
+> set firewall name LAN-to-MGMT rule 1 state established 'enable'  
+> set firewall name LAN-to-MGMT rule 10 action 'accept'  
+> set firewall name LAN-to-MGMT rule 10 destination port '514'  
+> set firewall name LAN-to-MGMT rule 10 protocol 'udp'  
 
 ## LAN-to-WAN
-set firewall name LAN-to-WAN default-action 'drop'  
-set firewall name LAN-to-WAN enable-default-log  
-set firewall name LAN-to-WAN rule 1 action 'accept'  
+> set firewall name LAN-to-WAN default-action 'drop'  
+> set firewall name LAN-to-WAN enable-default-log  
+> set firewall name LAN-to-WAN rule 1 action 'accept'  
 ## MGMT-to-DMZ
-set firewall name MGMT-to-DMZ default-action 'drop'  
-set firewall name MGMT-to-DMZ enable-default-log  
-set firewall name MGMT-to-DMZ rule 10 action 'accept'  
-set firewall name MGMT-to-DMZ rule 10 destination address '172.16.50.0/29'  
-set firewall name MGMT-to-DMZ rule 10 destination port '22'  
-set firewall name MGMT-to-DMZ rule 10 protocol 'tcp'  
-set firewall name MGMT-to-DMZ rule 10 source address '172.16.200.11'  
-set firewall name MGMT-to-DMZ rule 20 action 'accept'  
-set firewall name MGMT-to-DMZ rule 20 destination address '172.16.50.0/29'  
-set firewall name MGMT-to-DMZ rule 20 destination port '80'  
-set firewall name MGMT-to-DMZ rule 20 protocol 'tcp'  
-set firewall name MGMT-to-DMZ rule 20 source address '172.16.200.11'  
+> set firewall name MGMT-to-DMZ default-action 'drop'  
+> set firewall name MGMT-to-DMZ enable-default-log  
+> set firewall name MGMT-to-DMZ rule 10 action 'accept'  
+> set firewall name MGMT-to-DMZ rule 10 destination address '172.16.50.0/29'  
+> set firewall name MGMT-to-DMZ rule 10 destination port '22'  
+> set firewall name MGMT-to-DMZ rule 10 protocol 'tcp'  
+> set firewall name MGMT-to-DMZ rule 10 source address '172.16.200.11'  
+> set firewall name MGMT-to-DMZ rule 20 action 'accept'  
+> set firewall name MGMT-to-DMZ rule 20 destination address '172.16.50.0/29'  
+> set firewall name MGMT-to-DMZ rule 20 destination port '80'  
+> set firewall name MGMT-to-DMZ rule 20 protocol 'tcp'  
+> set firewall name MGMT-to-DMZ rule 20 source address '172.16.200.11'  
 ## MGMT-to-LAN
-set firewall name MGMT-to-LAN default-action 'drop'  
-set firewall name MGMT-to-LAN enable-default-log  
-set firewall name MGMT-to-LAN rule 1 action 'accept'  
-set firewall name MGMT-to-LAN rule 10 action 'accept'  
-set firewall name MGMT-to-LAN rule 10 destination port '22'    
-set firewall name MGMT-to-LAN rule 10 protocol 'tcp'    
-set firewall name MGMT-to-LAN rule 10 source address '172.16.200.11'    
+> set firewall name MGMT-to-LAN default-action 'drop'  
+> set firewall name MGMT-to-LAN enable-default-log  
+> set firewall name MGMT-to-LAN rule 1 action 'accept'  
+> set firewall name MGMT-to-LAN rule 10 action 'accept'  
+> set firewall name MGMT-to-LAN rule 10 destination port '22'    
+> set firewall name MGMT-to-LAN rule 10 protocol 'tcp'    
+> set firewall name MGMT-to-LAN rule 10 source address '172.16.200.11'    
 ## MGMT-to-VPN
-set firewall name MGMT-to-VPN default-action 'drop'    
-set firewall name MGMT-to-VPN enable-default-log    
-set firewall name MGMT-to-VPN rule 1 action 'accept'
+> set firewall name MGMT-to-VPN default-action 'drop'    
+> set firewall name MGMT-to-VPN enable-default-log    
+> set firewall name MGMT-to-VPN rule 1 action 'accept'
 ## MGMT-to-WAN  
-set firewall name MGMT-to-WAN default-action 'drop'   
-set firewall name MGMT-to-WAN enable-default-log  
-set firewall name MGMT-to-WAN rule 1 action 'accept'  
-set firewall name MGMT-to-WAN rule 10 action 'accept'  
-set firewall name MGMT-to-WAN rule 10 destination group address-group 'loggly-v4'  
-set firewall name MGMT-to-WAN rule 10 destination port '514'  
-set firewall name MGMT-to-WAN rule 10 protocol 'tcp'  
-set firewall name MGMT-to-WAN rule 10 source address '172.16.200.10'  
+> set firewall name MGMT-to-WAN default-action 'drop'   
+> set firewall name MGMT-to-WAN enable-default-log  
+> set firewall name MGMT-to-WAN rule 1 action 'accept'  
+> set firewall name MGMT-to-WAN rule 10 action 'accept'  
+> set firewall name MGMT-to-WAN rule 10 destination group address-group 'loggly-v4'  
+> set firewall name MGMT-to-WAN rule 10 destination port '514'  
+> set firewall name MGMT-to-WAN rule 10 protocol 'tcp'  
+> set firewall name MGMT-to-WAN rule 10 source address '172.16.200.10'  
 
 ## VPN-to-MGMT
-set firewall name VPN-to-MGMT default-action 'drop'  
-set firewall name VPN-to-MGMT enable-default-log  
-set firewall name VPN-to-MGMT rule 1 action 'accept'  
-set firewall name VPN-to-MGMT rule 1 destination address '172.16.200.11'  
-set firewall name VPN-to-MGMT rule 1 destination port '22'  
-set firewall name VPN-to-MGMT rule 1 protocol 'tcp'  
-set firewall name VPN-to-MGMT rule 1 source address '10.0.99.100'  
+> set firewall name VPN-to-MGMT default-action 'drop'  
+> set firewall name VPN-to-MGMT enable-default-log  
+> set firewall name VPN-to-MGMT rule 1 action 'accept'  
+> set firewall name VPN-to-MGMT rule 1 destination address '172.16.200.11'  
+> set firewall name VPN-to-MGMT rule 1 destination port '22'  
+> set firewall name VPN-to-MGMT rule 1 protocol 'tcp'  
+> set firewall name VPN-to-MGMT rule 1 source address '10.0.99.100'  
 
 ## WAN-to-DMZ  
-set firewall name WAN-to-DMZ default-action 'drop'  
-set firewall name WAN-to-DMZ enable-default-log  
-set firewall name WAN-to-DMZ rule 1 action 'accept'  
-set firewall name WAN-to-DMZ rule 1 state established 'enable'  
-set firewall name WAN-to-DMZ rule 10 action 'accept'  
-set firewall name WAN-to-DMZ rule 10 description 'Allow WAN Access to Web01 HTTP'  
-set firewall name WAN-to-DMZ rule 10 destination address '172.16.50.5'  
-set firewall name WAN-to-DMZ rule 10 destination port '80'  
-set firewall name WAN-to-DMZ rule 10 protocol 'tcp'  
-set firewall name WAN-to-DMZ rule 20 action 'accept'  
-set firewall name WAN-to-DMZ rule 20 destination address '172.16.50.5'  
-set firewall name WAN-to-DMZ rule 20 destination port '22'  
-set firewall name WAN-to-DMZ rule 20 protocol 'tcp'  
-set firewall name WAN-to-DMZ rule 20 source address '10.0.17.44'    
+> set firewall name WAN-to-DMZ default-action 'drop'  
+> set firewall name WAN-to-DMZ enable-default-log  
+> set firewall name WAN-to-DMZ rule 1 action 'accept'  
+> set firewall name WAN-to-DMZ rule 1 state established 'enable'  
+> set firewall name WAN-to-DMZ rule 10 action 'accept'  
+> set firewall name WAN-to-DMZ rule 10 description 'Allow WAN Access to Web01 HTTP'  
+> set firewall name WAN-to-DMZ rule 10 destination address '172.16.50.5'  
+> set firewall name WAN-to-DMZ rule 10 destination port '80'  
+> set firewall name WAN-to-DMZ rule 10 protocol 'tcp'  
+> set firewall name WAN-to-DMZ rule 20 action 'accept'  
+> set firewall name WAN-to-DMZ rule 20 destination address '172.16.50.5'  
+> set firewall name WAN-to-DMZ rule 20 destination port '22'  
+> set firewall name WAN-to-DMZ rule 20 protocol 'tcp'  
+> set firewall name WAN-to-DMZ rule 20 source address '10.0.17.44'    
 
 ## WAN-to-LAN
-set firewall name WAN-to-LAN default-action 'drop'  
-set firewall name WAN-to-LAN enable-default-log  
-set firewall name WAN-to-LAN rule 1 action 'accept'  
-set firewall name WAN-to-LAN rule 1 state established 'enable'    
+> set firewall name WAN-to-LAN default-action 'drop'  
+> set firewall name WAN-to-LAN enable-default-log  
+> set firewall name WAN-to-LAN rule 1 action 'accept'  
+> set firewall name WAN-to-LAN rule 1 state established 'enable'    
 
 ## WAN-to-MGMT
 > set firewall name WAN-to-MGMT default-action 'drop'  
