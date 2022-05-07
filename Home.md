@@ -7,7 +7,7 @@ Welcome to the SEC350-FinalProject wiki!
 | Documentation | Setting up SIEM      |
 
 # Network Diagram
-
+![image](https://user-images.githubusercontent.com/70591825/167272212-80fe9ee4-f0dd-4fd0-9da8-fbe9485809de.png)
 
 # SIEM Set-up
 
