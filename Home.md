@@ -18,8 +18,6 @@ Fill out this information and you are all set.
 # Forwarding Logs on Linux
 
 # NXLog on Windows
-### Windows Logs to Loggly
--------
 The first step is to install Nxlog. If you have it installed skip this step, if not, use the link [here](https://nxlog.co/products/nxlog-community-edition/download) and choose the latest windows package. Next navigate to the nxlog.conf file located at `C:\Program Files\nxlog\conf\nxlog.conf` and replace the contents of that file with the content found [here](https://github.com/gabequinto/SEC350-FinalProject/blob/main/nxlog.conf). Next, restart Nxlog using the services tool. To view the logs, enter 'tag:windows' into the loggly log search. 
 
 ## Explanation on How the logs are transported
